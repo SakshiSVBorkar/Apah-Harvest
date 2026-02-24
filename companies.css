@@ -1,0 +1,87 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f4f4;
+}
+
+.flowchart {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 50px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.step {
+    text-align: center;
+    width: 18%;
+}
+
+.circle {
+    width: 150px;
+    height: 150px;
+    margin: 0 auto 20px;
+    background-color: #ffc107;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+    position: relative;
+}
+
+.circle img {
+    width: 60%;
+    height: auto;
+}
+
+p {
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 1.5;
+    color: #333;
+}
+
+.arrow {
+    width: 10%;
+    height: 4px;
+    background-color: #333;
+    position: relative;
+}
+
+.arrow::before, .arrow::after {
+    content: '';
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    background-color: #333;
+    transform: rotate(45deg);
+}
+
+.arrow::before {
+    top: -10px;
+    right: -5px;
+}
+
+.arrow::after {
+    bottom: -10px;
+    right: -5px;
+}
+
+.arrow::before, .arrow::after {
+    position: absolute;
+    top: -4px;
+    right: 0;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #333;
+    border-top: none;
+    border-right: none;
+    transform: rotate(-45deg);
+}

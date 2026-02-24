@@ -1,0 +1,237 @@
+header {
+    background-color: #228ad9de;
+    padding: 5px 10px;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between; /* Ensure logo and nav are at opposite sides */
+    width: 100%;
+    max-width: 1200px; /* Limit container width */
+    margin: 0 auto;
+}
+
+.logo {
+    width: 100px;
+    height: auto;
+}
+
+.site-name {
+    font-size: 35px;
+    font-family: Arial;
+    color: #0eed49;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+    margin: 0;
+    padding-left: 10px; /* Space between logo and site name */
+}
+
+nav {
+    display: flex;
+    justify-content: flex-end; /* Align nav to the right */
+}
+
+.nav-links {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+}
+
+.nav-links li {
+    margin-left: 20px;
+}
+
+.nav-links li a {
+    color: #de3232;
+    text-decoration: none;
+    font-size: 1.2em;
+    padding: 10px 20px;
+    border-radius: 5px;
+    transition: background-color 0.3s, transform 0.3s;
+}
+
+.nav-links li a:hover {
+    background-color: #08df1a;
+    transform: scale(1.1);
+}
+
+.hero {
+    text-align: center;
+    padding: 4rem;
+    position: relative;
+    z-index: 1;
+    overflow: hidden;
+}
+
+.background-video {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    min-width: 100%;
+    min-height: 100%;
+    width: auto;
+    height: auto;
+    transform: translate(-50%, -50%);
+    z-index: -1;
+}
+
+.hero h2 {
+    font-size: 3rem;
+    color: #0eed49;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+    margin-bottom: 1rem;
+}
+
+.hero p {
+    font-size: 1.5rem;
+    color: #fff;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7);
+}
+
+.cta-button {
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, #ffcc00, #ffaa00);
+    color: #000000;
+    text-decoration: none;
+    font-size: 1.2rem;
+    border-radius: 5px;
+    transition: background-color 0.3s, box-shadow 0.3s;
+    box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.2);
+}
+
+.cta-button:hover {
+    background: linear-gradient(135deg, #ffaa00, #ff8800);
+    box-shadow: 0px 8px 20px rgba(0, 0, 0, 0.3);
+    transform: scale(1.05);
+}
+
+.services, .benefits, .call-to-action {
+    margin: 4rem 0;
+    text-align: center;
+    padding: 2rem;
+    background: rgba(240, 240, 240, 0.9);
+    border-radius: 10px;
+    backdrop-filter: blur(5px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+}
+
+.service-item {
+    background: rgba(255, 255, 255, 0.95);
+    padding: 1.5rem;
+    margin: 1rem;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.15);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.service-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.service-item h3 {
+    margin-top: 0;
+    font-size: 1.5rem;
+    color: #00796b;
+}
+
+.benefits ul {
+    list-style: disc;
+    padding-left: 1.5rem;
+    color: #00796b;
+}
+
+.benefits li {
+    font-size: 1.2rem;
+    margin: 0.5rem 0;
+}
+
+body {
+    background: linear-gradient(to right, #e0f7fa, #ffffff);
+    font-family: 'Arial', sans-serif;
+    color: #333;
+    margin: 0;
+    padding: 0;
+}
+
+.faq h3 {
+    margin-top: 1.5rem;
+    color: #004d40;
+    
+    
+}
+
+.faq p {
+    font-size: 1.1rem;
+    color: #555;
+    margin-bottom: 1rem;
+   
+}
+
+
+.testimonials footer {
+    text-align: right;
+    font-weight: bold;
+}
+
+.call-to-action {
+    background: url('rainwater-rooftop-harvesting-system-solution-260nw-2128447163.webp') no-repeat center center/cover;
+    backdrop-filter: blur(5px);
+}
+.commercial-intro h2 {
+    font-size: 36px;
+    margin-bottom: 20px;
+    text-align: left;
+    font-family: Bebas Neue;
+}
+
+.commercial-intro p {
+    font-size: 18px;
+    line-height: 1.5;
+    margin-bottom: 30px;
+    font-family: PT Serif;
+    text-align: left;
+
+}
+
+footer {
+    background-color: #0d51e4;
+    color: #f0f0f0;
+    padding: 1rem 0;
+    text-align: center;
+}
+
+@media (max-width: 768px) {
+    .nav-links {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .nav-links li {
+        margin-left: 0;
+        margin-bottom: 10px;
+    }
+
+    .nav-links li a {
+        padding: 10px 20px;
+        font-size: 1em;
+    }
+
+    .site-name {
+        font-size: 1.5rem;
+    }
+}
+#image img {
+    max-width: 300px; /* Set a maximum width for the image */
+    height: auto; /* Maintain aspect ratio */
+    display: block; /* Ensures no extra space below the image */
+}
