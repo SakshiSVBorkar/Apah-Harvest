@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        
+section {
+    padding: 40px;
+    background-color: #f9f9f9; 
+    margin: 20px 0; 
+    border-radius: 8px; 
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1); 
+}
+
+
+h2 {
+    font-size: 24px;
+    color: #0056b3; 
+    margin-bottom: 10px; 
+}
+
+
+p {
+    font-size: 16px;
+    line-height: 1.6;
+    color: #333;
+    margin-bottom: 20px; 
+}
+
+
+ul {
+    list-style-type: disc; 
+    padding-left: 20px;
+}
+
+li {
+    margin-bottom: 10px; 
+    font-size: 16px;
+    color: #333; 
+}
+
+
+.good-companies {
+    margin-top: 20px; 
+}
+
+.government-schemes {
+    margin-top: 20px; 
+}
+
+.ngos-community {
+    margin-top: 20px; 
+}
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <a href="{{ url_for('index') }}">
+                <img src="{{ url_for('static', filename='symbol.png') }}" alt="Symbol" class="logo">
+            </a>
+            <h1 class="site-name">Apah Harvest</h1>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="{{ url_for('index') }}">Home</a></li>
+                    <li><a href="{{ url_for('about') }}">About</a></li>
+                    <li><a href="{{ url_for('register') }}">Login/Registration</a></li>
+                    <li><a href="{{ url_for('feedback') }}">Feedback</a></li>
+                    <li><a href="{{ url_for('gallery') }}">Gallery</a></li>
+                    <li><a href="{{ url_for('admin_login') }}">Admin</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <video autoplay muted loop class="background-video">
+                <source src="{{ url_for('static', filename='videoplayback.mp4') }}" type="video/mp4">
+               
+            </video><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br><br>
+            <div class="hero-content">
+                <h2>Welcome to Our Apah Harvesting System Provider</h2>
+                <p>We provide advanced rainwater harvesting solutions to help you save water, reduce costs, and contribute to a more sustainable future.</p>
+                <a href="{{ url_for('about') }}" class="cta-button">Learn More</a>
+            </div>
+
+        </section><br><br><br><br><br>
+        <section>
+            <div class="commercial-section" style="display: flex; align-items: center;">
+                <div class="commercial-intro" style="flex: 1;">
+                    <h2>Rain Water Harvesting</h2>
+                    <p>Achieving water independence has become a focus of many homes and businesses throughout India.<br>
+                         Harvesting rainwater for use within non-potable applications helps fix the variable costs of water supply,<br> 
+                         providing financial payback. It also supports sustainability efforts.<br>
+                         Below is a guide for different types of commercial rainwater harvesting systems tailored to clients' needs and buildings.</p>
+                </div>
+                <div id="images" style="flex: 1; display: flex; justify-content: space-around;">
+                    <img src="{{ url_for('static', filename='hitachi.jpg') }}" alt="rain" style="width: 100%; max-width: 200px; height: auto;">
+                    <img src="{{ url_for('static', filename='ju.jpg') }}" alt="image 1" style="width: 100%; max-width: 200px; height: auto;">
+                    <img src="{{ url_for('static', filename='uj.jpg') }}" alt="image 2" style="width: 100%; max-width: 200px; height: auto;">
+                    
+                </div>
+            </div>
+        </section>
+        
+     <br><br><br>
+     <section class="good-companies">
+        <h2>Finding Good Companies</h2>
+        <p>Discover what makes a good rainwater harvesting company:</p>
+        <ul>
+            <li><strong>Expertise and Experience:</strong> How to evaluate a company's track record and expertise.</li>
+            <li><strong>Customer Feedback:</strong> Importance of reading reviews and testimonials from past clients.</li>
+            <li><strong>Services Offered:</strong> Overview of different services companies provide (design, installation, maintenance).</li>
+        </ul>
+    </section>
+    
+     <section class="government-schemes">
+        <h2>Government Schemes</h2>
+        <p>Explore government initiatives and schemes that encourage rainwater harvesting:</p>
+        <ul>
+            <li><strong>XYZ Scheme:</strong> Description of the scheme and its benefits.</li>
+            <li><strong>ABC Program:</strong> Details on how businesses and homeowners can benefit.</li>
+            
+        </ul>
+    </section>
+
+    <section class="ngos-community">
+        <h2>NGOs and Community Support</h2>
+        <p>Learn about NGOs and community organizations actively involved in promoting rainwater harvesting:</p>
+        <ul>
+            <li><strong>Green Initiative Group:</strong> Their efforts in spreading awareness and implementation.</li>
+            <li><strong>Local NGO Partnerships:</strong> Collaborations that help communities adopt sustainable practices.</li>
+            <li><strong>Volunteer Opportunities:</strong> How users can get involved and contribute to these initiatives.</li>
+        </ul>
+    </section>
+    
+        <section class="call-to-action">
+            <h2>Get Started Today!</h2>
+            <a href="{{ url_for('register') }}" class="cta-button">Register Now</a>
+        </section>
+    </main>
+<center>
+    <section class="faq">
+        <h2>Frequently Asked Questions</h2>
+        <h3>1. Is rainwater safe to drink?</h3>
+        <p>Yes, with proper filtration and purification, rainwater can be used for drinking.</p>
+        <h3>2. How much water can I collect?</h3>
+        <p>The amount of water you can collect depends on your roof size and the amount of rainfall in your area.</p>
+        <h3>3. Do I need permits for a rainwater harvesting system?</h3>
+        <p>This depends on your location and local regulations.</p>
+    </section>
+</center>
+  
+    <footer>
+        <p>&copy; PROJECT | SEM5 2024 APAH HARVESTING SYSTEM PROVIDER</p>
+    </footer>
+
+</body>
+</html>

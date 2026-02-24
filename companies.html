@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registered Companies</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4;
+            color: #333;
+        }
+        h1 {
+            text-align: center;
+            color: #4facfe;
+            margin-bottom: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+        th, td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid #ddd;
+            transition: background-color 0.3s ease;
+        }
+        th {
+            background-color: #4facfe;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        .back-button {
+            display: block;
+            width: 200px;
+            margin: 20px auto;
+            padding: 10px;
+            text-align: center;
+            background-color: #008CBA;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .back-button:hover {
+            background-color: #005f7f;
+        }
+        @media (max-width: 600px) {
+            th, td {
+                display: block;
+                width: 100%;
+                box-sizing: border-box;
+            }
+            tr {
+                display: flex;
+                flex-direction: column;
+                margin-bottom: 15px;
+            }
+            th {
+                display: none;
+            }
+            td {
+                text-align: right;
+                position: relative;
+                padding-left: 50%;
+            }
+            td::before {
+                content: attr(data-label);
+                position: absolute;
+                left: 10px;
+                width: calc(50% - 10px);
+                text-align: left;
+                font-weight: bold;
+                color: #4facfe;
+            }
+        }
+    </style>
+</head>
+<body>
+    <h1>Registered Companies</h1>
+    <a href="{{ url_for('after_Login') }}" class="back-button">Go back to Dashboard</a>  
+
+    <table>
+        <thead>
+            <tr>
+                <th>Company Name</th>
+                <th>Location</th>
+                <th>Services Offered</th>
+                <th>Contact Info</th>
+                <th>Website</th>  
+            </tr>
+        </thead>
+        <tbody>
+            {% for company in companies %}
+            <tr>
+                <td data-label="Company Name">{{ company[0] }}</td>
+                <td data-label="Location">{{ company[1] }}</td>
+                <td data-label="Services Offered">{{ company[2] }}</td>
+                <td data-label="Contact Info">{{ company[3] }}</td>
+                <td data-label="Website"><a href="{{ company[4] }}" target="_blank">{{ company[4] }}</a></td>  <!-- Displaying the website with a link -->
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</body>
+</html>

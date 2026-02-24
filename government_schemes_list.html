@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Government Schemes List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #dc3545; 
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        th, td {
+            padding: 12px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background-color: #dc3545; 
+            color: white;
+        }
+        tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+        .back-button {
+            display: inline-block;
+            background-color:#dc3545; 
+            color: white; 
+            padding: 10px 20px; 
+            text-align: center; 
+            text-decoration: none; 
+            border-radius: 5px;
+            font-size: 16px; 
+            transition: background-color 0.3s ease; 
+            }
+    </style>
+</head>
+<body>
+    <div >
+        <a href="{{ url_for('admin_dashboard') }}" class="back-button">Back</a> 
+    <h1>Government Schemes List</h1>
+    <table>
+        <tr>
+            <th>Scheme Name</th>
+            <th>Description</th>
+            <th>Contact Info</th>
+            <th>Website</th>
+        </tr>
+        {% for scheme in government_schemes %}
+        <tr>
+            <td>{{ scheme[0] }}</td>  
+            <td>{{ scheme[1] }}</td>
+            <td>{{ scheme[2] }}</td>
+            <td>{{ scheme[3] }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+</body>
+</html>

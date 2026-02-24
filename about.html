@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>About APAH Harvest System</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            line-height: 1.6;
+            margin: 0;
+            padding: 0;
+            color: #333;
+            background-color: #f4f9f9;
+        }
+
+        main {
+            padding: 20px;
+            margin-top: 50px;
+        }
+        
+        .hero {
+            background-image: url('/static/images/hero-background.jpg');
+            background-size: cover;
+            background-position: center;
+            color: #ffffff;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+        }
+
+        .hero h2 {
+            font-size: 48px;
+            margin-bottom: 20px;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: rgba(0, 86, 160, 0.6); 
+            z-index: 0;
+        }
+
+        .hero h2 {
+            position: relative;
+            z-index: 1;
+        }
+
+       
+        .content {
+            background: #ffffff;
+            padding: 30px;
+            border-radius: 8px;
+            box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+            margin-top: 30px;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .content h3 {
+            color: #0056a0;
+            font-size: 32px;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+
+        .content p {
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 20px;
+            text-align: justify;
+        }
+
+        .content ul {
+            list-style-type: none;
+            padding: 0;
+            margin-bottom: 20px;
+        }
+
+        .content ul li {
+            margin-bottom: 15px;
+            display: flex;
+            align-items: flex-start;
+            font-size: 18px;
+        }
+
+        .content ul li strong {
+            font-weight: bold;
+            margin-right: 10px;
+        }
+
+        .content ul li:before {
+            content: "\2022"; 
+            color: #0056a0;
+            font-size: 30px;
+            display: inline-block;
+            width: 30px;
+            margin-right: 10px;
+        }
+
+     
+        .content ul li img {
+            margin-right: 15px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+        }
+
+        
+     
+
+        
+        @media (max-width: 768px) {
+            .hero h2 {
+                font-size: 36px;
+            }
+
+            .content {
+                padding: 20px;
+            }
+
+            .content ul li img {
+                width: 40px;
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    {% include 'header.html' %}
+    <main>
+        <section class="hero">
+            <h2>Welcome to APAH Harvest</h2>
+        </section>
+        <section class="content">
+            <h3>Our Mission</h3>
+            <p>At APAH Harvest , our mission is to harness the power of rainwater to create efficient, eco-friendly, and cost-effective water management systems. We are committed to helping both residential and commercial clients implement sustainable practices that benefit the environment and their bottom line.</p>
+
+            <h3>What We Do</h3>
+            <ul>
+                <li><img src="{{ url_for('static', filename='custom.jpg') }}" alt="Symbol" class="logo"><strong>Custom Solutions:</strong> We help you to get rainwater harvesting systems that meet your specific needs, whether for residential, commercial, or industrial applications.</li>
+                <li><img src="{{ url_for('static', filename='support.png') }}" alt="Symbol" class="logo"><strong>Support:</strong> We provide ongoing support and services to ensure your system continues to operate smoothly and effectively.</li>
+                <li><img src="{{ url_for('static', filename='education.jpg') }}" alt="Symbol" class="logo"><strong>Educational:</strong> We are dedicated to educating our clients about the benefits and best practices of rainwater harvesting through informative resources and workshops.</li>
+            </ul>
+
+            <h3>Our Website Offers:</h3>
+            <ul>
+                <li><strong>Expert Company Listings:</strong> We feature only the most reputable rainwater harvesting companies, ensuring you receive the highest-quality service and products.</li>
+                <li><strong>Comprehensive Information:</strong> Each company profile includes details on services offered, contact information, and past client reviews, allowing you to make an informed choice.</li>
+                <li><strong>Guidance and Resources:</strong> Alongside company listings, we offer educational content to help you understand the benefits of rainwater harvesting and how it can be implemented in residential, commercial, or industrial settings.</li>
+                <li><strong>Tailored Solutions:</strong> Whether you’re looking for a small-scale residential system or a large commercial setup, our platform is designed to match you with companies that fit your unique requirements.</li>
+            </ul>
+
+            <h3>Why Use APAH Harvest System?</h3>
+            <ul>
+                <li><strong>Save Time:</strong> No more endless searching—find trusted companies all in one place.</li>
+                <li><strong>Verified Quality:</strong> Our listed companies are reviewed for their expertise and reliability, so you can be confident in your choice.</li>
+                <li><strong>Promote Sustainability:</strong> By choosing rainwater harvesting, you contribute to water conservation and a greener planet, all while reducing costs and reliance on traditional water sources.</li>
+            </ul>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; PROJECT | SEM5 2024 APAH HARVESTING SYSTEM</p>
+    </footer>
+
+   
+</body>
+</html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ ngo[1] }} Details</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='ngo.css') }}">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f0f8ff;
+            color: #333;
+            padding: 20px;
+            margin: 0;
+        }
+        h1 {
+            text-align: center;
+            color: #008CBA;
+            margin-bottom: 30px;
+        }
+        .details-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            border: 1px solid #008CBA;
+            border-radius: 10px;
+            background-color: #ffffff;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        p {
+            font-size: 18px;
+            line-height: 1.6;
+            margin: 15px 0;
+        }
+        strong {
+            color: #005f7f;
+        }
+        a.back-link {
+            display: inline-block;
+            margin-top: 20px;
+            padding: 10px 20px;
+            background-color: #008CBA;
+            color: white;
+            border-radius: 5px;
+            text-decoration: none;
+            transition: background-color 0.3s;
+        }
+        a.back-link:hover {
+            background-color: #005f7f;
+        }
+        footer {
+            text-align: center;
+            margin-top: 50px;
+            padding: 10px;
+            background-color: #008CBA;
+            color: white;
+            font-size: 14px;
+        }
+        .back-button {
+            display: block;
+            width: 200px;
+            margin: 20px auto;
+            padding: 10px;
+            text-align: center;
+            background-color: #008CBA;
+            color: white;
+            text-decoration: none;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+        }
+        .back-button:hover {
+            background-color: #005f7f;
+        }
+    </style>
+</head>
+<body>
+    <div class="details-container">
+        <h1>Details of {{ ngo[1] }}</h1>
+        <p><strong>Information:</strong> {{ ngo[2] }}</p>  
+        <p><strong>Location:</strong> {{ ngo[3] }}</p>      
+        <p><strong>Contact Info:</strong> {{ ngo[4] }}</p>  
+        <p><strong>Website:</strong> <a href="{{ ngo[5] }}" target="_blank">{{ ngo[5] }}</a></p>  
+        
+        <a class="back-link" href="{{ url_for('show_ngos') }}">Back to NGO List</a>
+    </div>
+
+    <footer>
+        <p>&copy; PROJECT | SEM5 2024 APAH HARVESTING SYSTEM</p>
+    </footer>
+</body>
+</html>

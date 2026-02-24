@@ -1,0 +1,16 @@
+<header>
+    <div class="container">
+        <a href="{{ url_for('index') }}">
+            <img src="{{ url_for('static', filename='symbol.png') }}" alt="Symbol" class="logo">
+        </a>
+    <h1 class="site-name">Apah Harvest</h1>
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="{{ url_for('index') }}">Home</a></li>
+                    <li><a href="{{ url_for('about') }}">About</a></li>
+                    <li><a href="{{ url_for('register') }}">Login/Registration</a></li>
+                    <li><a href="{{ url_for('feedback') }}">Feedback</a></li>
+                    <li><a href="{{ url_for('gallery') }}">Gallery</a></li>
+                </ul>
+            </nav>
+        </header>

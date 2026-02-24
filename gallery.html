@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Photo Gallery</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f0f8ff;
+            color: #333;
+        }
+
+        h1 {
+            font-size: 36px;
+            letter-spacing: 2px;
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            grid-gap: 15px;
+            padding: 20px;
+            margin-top: 80px; 
+        }
+
+        .gallery-item {
+            overflow: hidden;
+            border-radius: 10px;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: auto;
+            display: block;
+            object-fit: cover;
+            border-radius: 10px;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .back-btn {
+            display: inline-block;
+            margin: 20px;
+            padding: 10px 20px;
+            background-color: #28a745;
+            color: white;
+            text-decoration: none;
+            font-size: 18px;
+            border-radius: 5px;
+            transition: background-color 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .back-btn:hover {
+            background-color: #218838;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.8);
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+        }
+
+        .modal-content {
+            background-color: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            max-width: 500px;
+            width: 90%;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        }
+
+        .modal-content img {
+            max-width: 100%;
+            border-radius: 10px;
+            margin-bottom: 15px;
+        }
+
+        .modal-content h2 {
+            margin-bottom: 10px;
+        }
+
+        .modal-content p {
+            margin-bottom: 20px; 
+        }
+
+        .close-btn {
+            background-color: #dc3545;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+        .close-btn:hover {
+            background-color: #c82333;
+        }
+
+        @media (max-width: 768px) {
+            .gallery {
+                grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            }
+
+            .back-btn {
+                font-size: 16px;
+                padding: 8px 16px;
+            }
+        }
+        
+    </style>
+    <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body>
+    {% include 'header.html' %}
+   
+    <div class="gallery">
+        <div class="gallery-item" onclick="openModal('Image 1', 'Rainwater Collection Tank', 'A large rainwater harvesting tank designed to collect and store water during the rainy season.', 'static/ga1.jpg')"><img src="static/ga1.jpg" alt="Image 1"></div>
+        <div class="gallery-item" onclick="openModal('Image 2', 'Rainwater Dam System', 'small barriers built across the direction of water flow on shallow rivers and streams for the purpose of water harvesting. The small dams retain excess water flow during monsoon rains in a small catchment area behind the structure.', 'static/gal4.jpg')"><img src="static/gal4.jpg" alt="Image 2"></div>
+        <div class="gallery-item" onclick="openModal('Image 3', 'Rainwater Irrigation Ponds', 'Rainwater harvesting plastic ponds are a simple and inexpensive way to collect rainwater for irrigation and other uses. .', 'static/gal6.jpg')"><img src="static/gal6.jpg" alt="Image 3"></div>
+        <div class="gallery-item" onclick="openModal('Image 4', 'Rainwater Ponds.','They are especially useful in areas with limited rainfall for long periods of time', 'static/gal7.jpeg')"><img src="static/gal7.jpeg" alt="Image 4"></div>
+        <div class="gallery-item" onclick="openModal('Image 5', 'Rainwater Storage Tank in Action', 'A rainwater storage tank being filled during a heavy downpour, showcasing its capacity.', 'static/gal3.png')"><img src="static/gal3.png" alt="Image 5"></div>
+        <div class="gallery-item" onclick="openModal('Image 6', 'Water Conservation Through Rainwater Harvesting', 'A visual representation of how rainwater harvesting contributes to water conservation efforts.', 'static/gal8.png')"><img src="static/gal8.png" alt="Image 6"></div>
+        <div class="gallery-item" onclick="openModal('Image 7', 'Rainwater Drainage System', 'A well-designed drainage system for collecting rainwater from urban areas and directing it to storage facilities.', 'static/gal15.jpeg')"><img src="static/gal15.jpeg" alt="Image 7"></div>
+        <div class="gallery-item" onclick="openModal('Image 8', 'Rainwater Harvesting Setup', 'A detailed setup of a rainwater harvesting system, showing the various components like filters, tanks, and pipes.', 'static/gal5.jpeg')"><img src="static/gal5.jpeg" alt="Image 8"></div>
+        <div class="gallery-item" onclick="openModal('Image 9', 'Efficient Rainwater Storage', 'A modern rainwater storage tank that is part of a sustainable rainwater harvesting system.', 'static/gal10.jpeg')"><img src="static/gal10.jpeg" alt="Image 9"></div>
+        <div class="gallery-item" onclick="openModal('Image 10', 'Community Rainwater Collection', 'A community-level rainwater harvesting initiative, showing how multiple homes can benefit from a shared storage system.', 'static/gal13.jpg')"><img src="static/gal13.jpg" alt="Image 10"></div>
+        <div class="gallery-item" onclick="openModal('Image 11', 'Underground Water Storage Tank', 'An underground water tank used to store collected rainwater for irrigation and other non-potable uses.', 'static/gal12.jpeg')"><img src="static/gal12.jpeg" alt="Image 11"></div>
+        <div class="gallery-item" onclick="openModal('Image 12', 'Rainwater Collection from Green Roof', 'A green roof design that helps in collecting rainwater while also providing insulation to the building.', 'static/gal11.jpeg')"><img src="static/gal11.jpeg" alt="Image 12"></div>
+        <div class="gallery-item" onclick="openModal('Image 13', 'Rainwater Harvesting in Rural Areas', 'A rural setup showing the importance of rainwater harvesting in areas with limited access to clean water.', 'static/gal14.jpeg')"><img src="static/gal14.jpeg" alt="Image 13"></div>
+    </div>
+
+    
+    <div id="imageModal" class="modal">
+        <div class="modal-content">
+            <h2 id="modalTitle"></h2>
+            <img id="modalImage" src="" alt="">
+            <p id="modalDescription"></p>
+            <a class="close-btn" onclick="closeModal()">Close</a>
+        </div>
+    </div>
+
+    <script>
+        function openModal(imageTitle, title, description, imageUrl) {
+            document.getElementById('modalTitle').innerText = title;
+            document.getElementById('modalDescription').innerText = description;
+            document.getElementById('modalImage').src = imageUrl;
+            document.getElementById('imageModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('imageModal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            const modal = document.getElementById('imageModal');
+            if (event.target == modal) {
+                closeModal();
+            }
+        }
+    </script>
+    <footer>
+        <p>&copy; PROJECT | SEM5 2024 APAH HARVESTING SYSTEM</p>
+    </footer>
+</body>
+</html>

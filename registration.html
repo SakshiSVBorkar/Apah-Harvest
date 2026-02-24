@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registration</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #00c6ff 0%, #0072ff 100%);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            color: #333;
+        }
+
+        .tab-container {
+            background-color: #fff;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2);
+            width: 90%;
+            max-width: 700px;
+            height: 80%;
+            max-height: 90%;
+            overflow-y: auto;
+            transition: box-shadow 0.3s ease;
+        }
+
+        .tab-buttons {
+            display: flex;
+            justify-content: space-around;
+            margin-bottom: 20px;
+            position: sticky;
+            top: 0;
+            background-color: #fff;
+            z-index: 10;
+        }
+
+        .tab-buttons button {
+            background-color: #f0f0f0;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: background-color 0.4s ease, color 0.4s ease, transform 0.2s ease;
+        }
+
+        .tab-buttons button.active {
+            background-color: #0072ff;
+            color: white;
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .tab-buttons button:hover {
+            background-color: #00c6ff;
+            color: white;
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .form-group {
+            display: flex;
+            justify-content: space-between;
+            gap: 15px;
+        }
+
+        .form-group input {
+            flex: 1;
+        }
+
+        input[type="text"], input[type="email"], input[type="password"] {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            box-sizing: border-box;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            font-size: 14px;
+        }
+
+        input[type="text"]:focus, input[type="email"]:focus, input[type="password"]:focus {
+            border-color: #0072ff;
+            box-shadow: 0 0 10px rgba(0, 114, 255, 0.1);
+            outline: none;
+        }
+
+        button[type="submit"] {
+            width: 100%;
+            padding: 15px;
+            background-color: #0072ff;
+            color: white;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: background-color 0.3s ease, transform 0.3s ease;
+            margin-top: 20px;
+        }
+
+        button[type="submit"]:hover {
+            background-color: #00c6ff;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .login-link {
+            display: block;
+            margin-top: 10px;
+            text-align: center;
+        }
+
+        .login-link a {
+            color: #0072ff;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        .login-link a:hover {
+            color: #00c6ff;
+        }
+
+        h2 {
+            text-align: center;
+            margin-bottom: 15px;
+            color: #0072ff;
+        }
+        
+        .flash-message {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin: 20px 0;
+            padding: 10px;
+            border-radius: 5px;
+        }
+
+        .success {
+            color: green;
+            background-color: #e6ffe6;
+            border: 1px solid green;
+        }
+
+        .danger {
+            color: red;
+            background-color: #ffe6e6;
+            border: 1px solid red;
+        }
+    </style>
+</head>
+<body>
+    {% with messages = get_flashed_messages(with_categories=True) %}
+        {% if messages %}
+            <div class="flash-message">
+                <ul>
+                {% for category, message in messages %}
+                    <li class="{{ category }}">{{ message }}</li>
+                {% endfor %}
+                </ul>
+            </div>
+        {% endif %}
+    {% endwith %}
+    
+<div class="tab-container">
+    <div class="back-button">
+        <a href="{{ url_for('index') }}" style="text-decoration: none;">
+            <button style="background-color: #f0f0f0; border: none; padding: 10px 20px; border-radius: 50px; cursor: pointer; font-size: 14px;">
+                Back
+            </button>
+        </a>
+    </div>
+    
+    <div class="tab-buttons">
+        <button class="tab-link active" onclick="openTab(event, 'user')">User Registration</button>
+        <button class="tab-link" onclick="openTab(event, 'company')">Company Registration</button>
+    </div>
+
+    
+    <div id="user" class="tab-content active">
+        <h2>User Registration</h2>
+        <form action="{{ url_for('register') }}" method="POST">
+            <input type="text" name="name" placeholder="Full Name" required>
+            <input type="email" name="email" placeholder="Email" required>
+            <input type="password" name="password" placeholder="Password" required>
+            <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+            <button type="submit">Register</button>
+        </form>
+    </div>
+    
+   
+    <div id="company" class="tab-content">
+        <h2>Company Registration</h2>
+        <form action="{{ url_for('register_company') }}" method="POST">
+            <div class="form-group">
+                <input type="text" name="company_id" placeholder="Company ID" required>
+                <input type="text" name="C_Name" placeholder="Company Name" required>
+            </div>
+            <input type="text" name="c_loc" placeholder="Company Location" required>
+            <div class="form-group">
+                <input type="text" name="DIN" placeholder="Director Identification Number (DIN)" required>
+                <input type="text" name="c_pancard" placeholder="Company PAN Card" required>
+            </div>
+            <div class="form-group">
+                <input type="text" name="TR" placeholder="Tax Registration (TR)" required>
+                <input type="text" name="NOC_No" placeholder="NOC Number" required>
+            </div>
+            <input type="text" name="GSTIN" placeholder="GSTIN" required>
+            <input type="text" name="AOA_MOA_no" placeholder="AOA/MOA Number" required>
+            <input type="text" name="website" placeholder="Company Website">
+
+            
+            <textarea name="services_offered" placeholder="Services Offered" required></textarea>
+            <input type="text" name="contact_info" placeholder="Contact Information" required>
+
+            <div class="form-group">
+                <input type="password" name="password" placeholder="Password" required>
+                <input type="password" name="confirm_password" placeholder="Confirm Password" required>
+            </div>
+            <button type="submit">Register</button>
+        </form>
+    </div>
+
+    <div class="login-link">
+        <p>Already have a user account? <a href="{{ url_for('login') }}">Login here</a></p>
+    </div>
+</div>
+
+<script>
+    function openTab(evt, tabName) {
+        var i, tabcontent, tablinks;
+        tabcontent = document.getElementsByClassName("tab-content");
+        for (i = 0; i < tabcontent.length; i++) {
+            tabcontent[i].style.display = "none";
+        }
+
+        tablinks = document.getElementsByClassName("tab-link");
+        for (i = 0; i < tablinks.length; i++) {
+            tablinks[i].className = tablinks[i].className.replace(" active", "");
+        }
+
+        document.getElementById(tabName).style.display = "block";
+        evt.currentTarget.className += " active";
+    }
+</script>
+
+</body>
+</html>
